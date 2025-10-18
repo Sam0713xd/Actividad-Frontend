@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quipux - Administración de Materias</title>
+    <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="Assets/Captura de pantalla 2025-10-01 150303.png">
+        <div class="userInfo">
+            <span>Simon Rodriguez Taborda</span>
+            <img src="Assets/Captura de pantalla 2025-10-01 160444.png">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="barraLateral">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Estudiantes</a></li>
+                    <li><a href="grupos.html">Grupos</a></li>
+                    <li><a href="materias.html" class="active">Materias</a></li>
+                    <li><a href="evaluaciones.html">Evaluaciones</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <article class="pg">
+                <h1><span class="txtAzul">Administración de materias</span></h1>
+                <button class="btnNuevo" onclick="nuevaMateria()">+ Nueva materia</button>
+            </article>
+
+            <section class="contenedor-blanco">
+                <h3>Gestión de Materias</h3>
+                <table class="tablaEstudiantes" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre de la materia</th>
+                            <th>Área</th>
+                            <th>Intensidad horaria</th>
+                            <th>Docente</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMaterias">
+                        <tr>
+                            <td colspan="6" class="empty-state">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/materias.js"></script>
+</body>
+</html>

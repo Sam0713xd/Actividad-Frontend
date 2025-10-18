@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quipux - Administración de estudiantes</title>
+    <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="Assets/Captura de pantalla 2025-10-01 150303.png">
+        <div class="userInfo">
+            <span>Simon Rodriguez Taborda</span>
+            <img src="Assets/Captura de pantalla 2025-10-01 160444.png">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="barraLateral">
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Estudiantes</a></li>
+                    <li><a href="grupos.html">Grupos</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="evaluaciones.html">Evaluaciones</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <!-- Vista Lista de Estudiantes -->
+            <div class="vistaLista active" id="vistaLista">
+                <article class="pg">
+                    <h1><span class="txtAzul">Administración de estudiantes</span></h1>
+                    <button class="btnNuevo" onclick="mostrarFormulario()">+ Nuevo registro</button>
+                </article>
+
+                <section class="contenedor-blanco">
+                    <div class="filtros">
+                        <div>
+                            <label>Grado</label>
+                            <select id="filtroGrado">
+                                <option value="">Todos</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option>10</option>
+                                <option>11</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Grupo</label>
+                            <select id="filtroGrupo">
+                                <option value="">Todos</option>
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Identificación</label>
+                            <select id="filtroTipoId">
+                                <option>TI</option>
+                                <option>CC</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Número documento</label>
+                            <input type="text" id="filtroDoc" placeholder="Número documento">
+                        </div>
+                        <div>
+                            <label>Estudiante</label>
+                            <input type="text" id="filtroNombre" placeholder="Nombre">
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: end;">
+                            <button class="btnBuscar" onclick="aplicarFiltros()">Buscar</button>
+                            <button class="btnLimpiar" onclick="limpiarFiltros()">Limpiar filtros</button>
+                        </div>
+                    </div>
+
+                    <div id="resultados">
+                        <p class="contador-registros">Mostrando <span id="totalRegistros">0</span> de <span id="totalRegistrosTotal">0</span> registros</p>
+                        <table class="tablaEstudiantes">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Identificación</th>
+                                    <th>Estudiante</th>
+                                    <th>Grado</th>
+                                    <th>Grupo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaBody">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Cargando...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="paginacion" id="paginacion"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Vista Formulario Estudiante -->
+            <div class="vistaFormulario" id="vistaFormulario">
+                <article class="pg">
+                    <h1>
+                        <span class="txtAzul">Administración de estudiantes / </span>
+                        <span id="tituloFormulario">Estudiante</span>
+                    </h1>
+                </article>
+
+                <section class="informacionEstudiante">
+                    <h3 class="txtAzul">Información del estudiante</h3>
+                    <form class="formInfoEstudiante" id="formEstudiante">
+                        <div class="formGroup">
+                            <label>Código</label>
+                            <input type="text" id="codigo" readonly>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Identificación</label>
+                            <div class="identificacion">
+                                <select id="tipoId">
+                                    <option>TI</option>
+                                    <option>CC</option>
+                                </select>
+                                <input type="text" id="numId" placeholder="Número documento" required>
+                            </div>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Primer nombre *</label>
+                            <input type="text" id="primerNombre" placeholder="Ingrese el primer nombre" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Segundo nombre</label>
+                            <input type="text" id="segundoNombre" placeholder="Ingrese el segundo nombre">
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Primer apellido *</label>
+                            <input type="text" id="primerApellido" placeholder="Ingrese el primer apellido" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Segundo apellido</label>
+                            <input type="text" id="segundoApellido" placeholder="Ingrese el segundo apellido">
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Género</label>
+                            <select id="genero">
+                                <option value="">Seleccionar</option>
+                                <option value="F">Femenino</option>
+                                <option value="M">Masculino</option>
+                                <option value="NB">No binario</option>
+                                <option value="NI">Prefiero no informar</option>
+                            </select>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Fecha de nacimiento *</label>
+                            <input type="date" id="fechaNac" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Teléfono residencia</label>
+                            <input type="tel" id="telResidencia">
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Celular *</label>
+                            <input type="tel" id="celular" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Correo electrónico *</label>
+                            <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Ciudad de residencia *</label>
+                            <select id="ciudad" required>
+                                <option value="">Seleccionar</option>
+                                <option>Bogotá</option>
+                                <option>Medellín</option>
+                                <option>Cali</option>
+                                <option>Barranquilla</option>
+                                <option>Cartagena</option>
+                            </select>
+                        </div>
+
+                        <div class="formGroup" style="grid-column: span 2;">
+                            <label>Dirección de residencia *</label>
+                            <input type="text" id="direccion" placeholder="Ej. Carrera 12 #45-78 Piso 2" required>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Grado *</label>
+                            <select id="grado" required>
+                                <option value="">Seleccionar</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option>10</option>
+                                <option>11</option>
+                            </select>
+                        </div>
+
+                        <div class="formGroup">
+                            <label>Grupo *</label>
+                            <select id="grupo" required>
+                                <option value="">Seleccionar</option>
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                            </select>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="cursosRe">
+                    <h3>Cursos realizados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Año</th>
+                                <th>Grado</th>
+                                <th>Grupo</th>
+                                <th>Estado</th>
+                                <th>Nota promedio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCursos">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #666;">Sin cursos registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="sectformsPart-Buttons">
+                    <button class="btnGuardar" onclick="guardarEstudiante()">Guardar</button>
+                    <button class="btnCancelar" onclick="cancelarFormulario()">Cancelar</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/estudiantes.js"></script>
+</body>
+</html>

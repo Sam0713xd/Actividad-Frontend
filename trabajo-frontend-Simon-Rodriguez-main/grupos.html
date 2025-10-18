@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quipux - Administración de Grupos</title>
+    <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="Assets/Captura de pantalla 2025-10-01 150303.png">
+        <div class="userInfo">
+            <span>Simon Rodriguez Taborda</span>
+            <img src="Assets/Captura de pantalla 2025-10-01 160444.png">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="barraLateral">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Estudiantes</a></li>
+                    <li><a href="grupos.html" class="active">Grupos</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="evaluaciones.html">Evaluaciones</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <article class="pg">
+                <h1><span class="txtAzul">Administración de grupos</span></h1>
+                <button class="btnNuevo" onclick="nuevoGrupo()">+ Nuevo grupo</button>
+            </article>
+
+            <section class="contenedor-blanco">
+                <h3>Gestión de Grupos Académicos</h3>
+                <p style="margin: 15px 0; color: #666;">Aquí podrás administrar los grupos por grado y asignar estudiantes a cada grupo.</p>
+                
+                <div class="grid-tarjetas" id="listaGrupos">
+                    <!-- Las tarjetas se cargarán dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/grupos.js"></script>
+</body>
+</html>

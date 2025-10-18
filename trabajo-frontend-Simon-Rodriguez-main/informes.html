@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quipux - Informes y Reportes</title>
+    <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="Assets/Captura de pantalla 2025-10-01 150303.png">
+        <div class="userInfo">
+            <span>Simon Rodriguez Taborda</span>
+            <img src="Assets/Captura de pantalla 2025-10-01 160444.png">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="barraLateral">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Estudiantes</a></li>
+                    <li><a href="grupos.html">Grupos</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="evaluaciones.html">Evaluaciones</a></li>
+                    <li><a href="informes.html" class="active">Informes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <article class="pg">
+                <h1><span class="txtAzul">Informes y reportes</span></h1>
+            </article>
+
+            <section class="contenedor-blanco">
+                <h3>Generación de Informes</h3>
+                <p style="margin: 15px 0; color: #666;">Selecciona el tipo de informe que deseas generar</p>
+                
+                <div class="grid-tarjetas" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="tarjeta" onclick="generarInforme('boletin')">
+                        <div class="tarjeta-icon">📊</div>
+                        <h4>Boletín de calificaciones</h4>
+                        <p>Genera el boletín individual de cada estudiante con sus calificaciones por periodo y materia.</p>
+                        <button class="btnNuevo" style="margin-top: 15px;">Generar informe</button>
+                    </div>
+                    
+                    <div class="tarjeta" onclick="generarInforme('rendimiento')">
+                        <div class="tarjeta-icon">📈</div>
+                        <h4>Reporte de rendimiento académico</h4>
+                        <p>Visualiza estadísticas y gráficos del rendimiento por grupo, materia o periodo.</p>
+                        <button class="btnNuevo" style="margin-top: 15px;">Generar informe</button>
+                    </div>
+                    
+                    <div class="tarjeta" onclick="generarInforme('lista')">
+                        <div class="tarjeta-icon">👥</div>
+                        <h4>Lista de estudiantes</h4>
+                        <p>Exporta listados de estudiantes por grado, grupo o con filtros personalizados.</p>
+                        <button class="btnNuevo" style="margin-top: 15px;">Generar informe</button>
+                    </div>
+                    
+                    <div class="tarjeta" onclick="generarInforme('riesgo')">
+                        <div class="tarjeta-icon">⚠️</div>
+                        <h4>Estudiantes en riesgo</h4>
+                        <p>Identifica estudiantes con bajo rendimiento que requieren seguimiento especial.</p>
+                        <button class="btnNuevo" style="margin-top: 15px;">Generar informe</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/informes.js"></script>
+</body>
+</html>

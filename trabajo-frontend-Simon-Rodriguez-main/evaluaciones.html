@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quipux - Administración de Evaluaciones</title>
+    <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="Assets/Captura de pantalla 2025-10-01 150303.png">
+        <div class="userInfo">
+            <span>Simon Rodriguez Taborda</span>
+            <img src="Assets/Captura de pantalla 2025-10-01 160444.png">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="barraLateral">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Estudiantes</a></li>
+                    <li><a href="grupos.html">Grupos</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="evaluaciones.html" class="active">Evaluaciones</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <article class="pg">
+                <h1><span class="txtAzul">Administración de evaluaciones</span></h1>
+            </article>
+
+            <section class="contenedor-blanco">
+                <h3>Gestión de Evaluaciones</h3>
+                <div style="margin-top: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
+                        <div>
+                            <label style="font-size: 13px; color: #4a4a4a;">Periodo</label>
+                            <select id="filtroPeriodo" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; margin-top: 5px;">
+                                <option>Primer periodo</option>
+                                <option>Segundo periodo</option>
+                                <option>Tercer periodo</option>
+                                <option>Cuarto periodo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; color: #4a4a4a;">Grado</label>
+                            <select id="filtroGrado" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; margin-top: 5px;">
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option selected>10</option>
+                                <option>11</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; color: #4a4a4a;">Grupo</label>
+                            <select id="filtroGrupo" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; margin-top: 5px;">
+                                <option selected>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; color: #4a4a4a;">Materia</label>
+                            <select id="filtroMateria" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; margin-top: 5px;">
+                                <!-- Opciones cargadas dinámicamente por JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <table class="tablaEstudiantes" id="tablaEvaluaciones">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Estudiante</th>
+                                <th>Evaluación 1</th>
+                                <th>Evaluación 2</th>
+                                <th>Evaluación 3</th>
+                                <th>Promedio</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bodyEvaluaciones">
+                            <tr>
+                                <td colspan="7" class="empty-state">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button class="btnGuardar" onclick="guardarCalificaciones()">Guardar calificaciones</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/evaluaciones.js"></script>
+</body>
+</html>
